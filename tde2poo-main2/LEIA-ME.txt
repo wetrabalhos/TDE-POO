@@ -1,0 +1,33 @@
+﻿TDE LOJA - IMPLEMENTAÇÃO DAS FUNCIONALIDADES
+
+Arquivos incluídos:
+- FrmPrincipal.cs: atualiza os indicadores e abre as telas de Produtos, Vendas e Estoque.
+- FrmCadastroProduto.cs: valida os campos antes de cadastrar cada categoria.
+- FrmConsultaProdutos.cs: lista nome, preço, estoque, desconto e tipo.
+- Venda.cs: registra a venda, calcula o preço com desconto pela interface IDesconto e baixa o estoque.
+- GerenciadorVendas.cs: mantém a coleção List<Venda>.
+- FrmVendas.cs: tela de registro e histórico de vendas.
+- FrmEstoque.cs: consulta o estoque e permite registrar entradas.
+
+COMO APLICAR
+1. Faça uma cópia de segurança da pasta atual do projeto.
+2. Extraia este ZIP.
+3. Copie os arquivos .cs para a pasta tde2poo-main, substituindo os arquivos de mesmo nome.
+4. Mantenha os arquivos .Designer.cs existentes.
+5. Os arquivos FrmVendas.cs, FrmEstoque.cs, Venda.cs e GerenciadorVendas.cs são novos; coloque-os na pasta do projeto.
+6. Abra tde-loja.csproj no Visual Studio.
+7. Compile -> Restaurar Pacotes NuGet (se necessário).
+8. Compile -> Recompilar Solução.
+9. Pressione F5.
+
+COMPORTAMENTO
+- Produtos: abre o cadastro; a consulta continua disponível pelo botão Consultar Produtos.
+- Vendas: selecione produto e quantidade. O valor unitário é calculado por Produto.CalcularDesconto(), que implementa IDesconto. Ao registrar, a quantidade é retirada do estoque e a venda entra no histórico.
+- Estoque: mostra os produtos e permite adicionar unidades ao estoque.
+- Início: atualiza quantidade de produtos, quantidade total em estoque e número de vendas.
+
+LIMITAÇÕES IMPORTANTES
+- Os dados continuam em List<T> na memória, como no projeto-base. Ao fechar o programa, os dados são perdidos.
+- O módulo não inclui banco de dados, cancelamento de venda ou persistência em arquivo.
+- O código foi revisado estaticamente, mas não foi compilado nem executado neste ambiente. É necessário testar no Windows com .NET 10 e Windows Forms.
+- Não foi possível gravar diretamente no GitHub por falta de permissão de escrita da integração. O repositório original não foi alterado.
